@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiny Trails – Kids' Summer Camp 2026 | The Aviyaan</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800;900&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sun: #FFB800;
+    --coral: #FF6B6B;
+    --mint: #4ECDC4;
+    --sky: #45B7D1;
+    --lavender: #9B59B6;
+    --grass: #2ECC71;
+    --peach: #FFF0E6;
+    --cream: #FFFDF5;
+    --dark: #1A1A2E;
+    --card-shadow: 0 8px 32px rgba(0,0,0,0.10);
+    --radius: 24px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #FFE066 0%, #FF8C69 40%, #FF6B9D 75%, #C779D0 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 60px 40px 80px;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='8' cy='8' r='3' fill='rgba(255,255,255,0.15)'/%3E%3Ccircle cx='40' cy='8' r='2' fill='rgba(255,255,255,0.10)'/%3E%3Ccircle cx='72' cy='8' r='3.5' fill='rgba(255,255,255,0.12)'/%3E%3Ccircle cx='24' cy='40' r='2.5' fill='rgba(255,255,255,0.10)'/%3E%3Ccircle cx='56' cy='40' r='2' fill='rgba(255,255,255,0.15)'/%3E%3Ccircle cx='8' cy='72' r='2' fill='rgba(255,255,255,0.10)'/%3E%3Ccircle cx='40' cy='72' r='3' fill='rgba(255,255,255,0.12)'/%3E%3Ccircle cx='72' cy='72' r='2.5' fill='rgba(255,255,255,0.10)'/%3E%3C/svg%3E") repeat;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+  }
+
+  .hero-venue {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.9);
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .hero-brand {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    margin-bottom: 4px;
+    animation: floatIn 0.8s ease-out both;
+  }
+
+  .hero-subtitle {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(1.1rem, 3vw, 1.7rem);
+    font-weight: 700;
+    color: rgba(255,255,255,0.95);
+    margin-bottom: 24px;
+    animation: floatIn 0.9s ease-out 0.1s both;
+  }
+
+  .hero-tagline {
+    display: inline-block;
+    background: white;
+    color: #FF6B6B;
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(0.95rem, 2vw, 1.2rem);
+    font-weight: 800;
+    padding: 10px 28px;
+    border-radius: 50px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    animation: floatIn 1s ease-out 0.2s both;
+  }
+
+  .hero-floaters {
+    position: absolute;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .floater {
+    position: absolute;
+    font-size: 2.5rem;
+    animation: floatAround 6s ease-in-out infinite;
+    opacity: 0.7;
+  }
+
+  .floater:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+  .floater:nth-child(2) { top: 20%; right: 8%; animation-delay: 1s; }
+  .floater:nth-child(3) { bottom: 20%; left: 3%; animation-delay: 2s; }
+  .floater:nth-child(4) { bottom: 15%; right: 5%; animation-delay: 0.5s; }
+  .floater:nth-child(5) { top: 50%; left: 1%; animation-delay: 3s; font-size: 1.8rem; }
+  .floater:nth-child(6) { top: 60%; right: 2%; animation-delay: 1.5s; font-size: 2rem; }
+
+  /* ── INFO STRIP ── */
+  .info-strip {
+    background: var(--dark);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .info-item:last-child { border-right: none; }
+
+  .info-icon {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    padding: 70px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 40px;
+    line-height: 1.15;
+  }
+
+  .section-title span {
+    color: var(--coral);
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 0;
+  }
+
+  .about-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .about-card:hover { transform: translateY(-4px); }
+
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+  }
+
+  .about-card:nth-child(1)::before { background: var(--coral); }
+  .about-card:nth-child(2)::before { background: var(--mint); }
+  .about-card:nth-child(3)::before { background: var(--sun); }
+
+  .about-card-icon {
+    font-size: 2.2rem;
+  }
+
+  .about-card-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #999;
+  }
+
+  .about-card-value {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--dark);
+  }
+
+  /* ── PACKAGES ── */
+  .packages-section {
+    background: linear-gradient(160deg, #FFF5F5 0%, #F0FFFE 50%, #FFF8E7 100%);
+    padding: 70px 40px;
+  }
+
+  .packages-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .package-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+
+  .package-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.14);
+  }
+
+  .package-card.featured {
+    transform: scale(1.03);
+    box-shadow: 0 16px 50px rgba(0,0,0,0.16);
+  }
+
+  .package-card.featured:hover {
+    transform: scale(1.03) translateY(-8px);
+  }
+
+  .package-card.featured .pkg-popular {
+    display: block;
+  }
+
+  .pkg-popular {
+    display: none;
+    position: absolute;
+    top: -1px; right: 24px;
+    background: var(--sun);
+    color: var(--dark);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 14px 6px;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .pkg-header {
+    padding: 30px 28px 24px;
+    color: white;
+    position: relative;
+  }
+
+  .package-card:nth-child(1) .pkg-header { background: linear-gradient(135deg, #FF6B6B, #FF8E53); }
+  .package-card:nth-child(2) .pkg-header { background: linear-gradient(135deg, #4ECDC4, #44B89E); }
+  .package-card:nth-child(3) .pkg-header { background: linear-gradient(135deg, #9B59B6, #7D3C98); }
+
+  .pkg-days {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.85;
+    margin-bottom: 4px;
+  }
+
+  .pkg-name {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .pkg-desc {
+    font-size: 0.88rem;
+    opacity: 0.9;
+    line-height: 1.5;
+  }
+
+  .pkg-price {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.2rem;
+    font-weight: 900;
+    margin-top: 16px;
+  }
+
+  .pkg-price span {
+    font-size: 1rem;
+    font-weight: 600;
+    opacity: 0.8;
+  }
+
+  .pkg-body {
+    padding: 24px 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pkg-includes-title {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #aaa;
+    margin-bottom: 14px;
+  }
+
+  .pkg-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #444;
+  }
+
+  .pkg-dot {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .package-card:nth-child(1) .pkg-dot { background: #FFF0F0; color: #FF6B6B; }
+  .package-card:nth-child(2) .pkg-dot { background: #E8FFFE; color: #4ECDC4; }
+  .package-card:nth-child(3) .pkg-dot { background: #F5EEFB; color: #9B59B6; }
+
+  .pkg-cta {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    padding: 13px 20px;
+    border-radius: 50px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .pkg-cta:active { transform: scale(0.98); }
+
+  .package-card:nth-child(1) .pkg-cta { background: linear-gradient(135deg, #FF6B6B, #FF8E53); color: white; }
+  .package-card:nth-child(2) .pkg-cta { background: linear-gradient(135deg, #4ECDC4, #44B89E); color: white; }
+  .package-card:nth-child(3) .pkg-cta { background: linear-gradient(135deg, #9B59B6, #7D3C98); color: white; }
+
+  /* ── ACADEMIES ── */
+  .academies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+
+  .academy-card {
+    background: white;
+    border-radius: 18px;
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .academy-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  }
+
+  .academy-icon { font-size: 2rem; margin-bottom: 10px; }
+
+  .academy-name {
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.3;
+  }
+
+  /* ── LIFE SKILLS ── */
+  .lifeskills-section {
+    background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+    padding: 70px 40px;
+    color: white;
+  }
+
+  .lifeskills-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .lifeskills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .ls-item {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    transition: background 0.2s;
+  }
+
+  .ls-item:hover { background: rgba(255,255,255,0.12); }
+
+  .ls-emoji { font-size: 1.3rem; }
+
+  /* ── WEEKEND ADDONS ── */
+  .addons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .addon-card {
+    border-radius: 20px;
+    padding: 28px 20px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s;
+  }
+
+  .addon-card:hover { transform: translateY(-4px); }
+
+  .addon-card:nth-child(1) { background: linear-gradient(135deg, #45B7D1, #2980B9); }
+  .addon-card:nth-child(2) { background: linear-gradient(135deg, #F39C12, #E67E22); }
+  .addon-card:nth-child(3) { background: linear-gradient(135deg, #E91E63, #C2185B); }
+  .addon-card:nth-child(4) { background: linear-gradient(135deg, #795548, #5D4037); }
+  .addon-card:nth-child(5) { background: linear-gradient(135deg, #4CAF50, #2E7D32); }
+  .addon-card:nth-child(6) { background: linear-gradient(135deg, #9C27B0, #6A1B9A); }
+
+  .addon-icon { font-size: 2.2rem; margin-bottom: 10px; }
+
+  .addon-name {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .addon-note {
+    font-size: 0.78rem;
+    opacity: 0.85;
+  }
+
+  /* ── DOS & DONTS ── */
+  .dosdonts-section {
+    background: var(--peach);
+    padding: 70px 40px;
+  }
+
+  .dosdonts-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .dosdonts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .dd-panel {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+  }
+
+  .dd-header {
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: white;
+  }
+
+  .dd-do .dd-header { background: linear-gradient(135deg, #2ECC71, #27AE60); }
+  .dd-dont .dd-header { background: linear-gradient(135deg, #FF6B6B, #E74C3C); }
+
+  .dd-body { padding: 22px 28px; }
+
+  .dd-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #555;
+    line-height: 1.45;
+  }
+
+  .dd-item:last-child { margin-bottom: 0; }
+
+  .dd-mark {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 900;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .dd-do .dd-mark { background: #E8FAF0; color: #2ECC71; }
+  .dd-dont .dd-mark { background: #FEECEC; color: #E74C3C; }
+
+  /* ── REGISTRATION ── */
+  .register-section {
+    background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 40%, #FFB800 100%);
+    padding: 70px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .register-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='6' cy='6' r='2.5' fill='rgba(255,255,255,0.12)'/%3E%3Ccircle cx='30' cy='6' r='1.5' fill='rgba(255,255,255,0.08)'/%3E%3Ccircle cx='54' cy='6' r='2' fill='rgba(255,255,255,0.10)'/%3E%3Ccircle cx='18' cy='30' r='2' fill='rgba(255,255,255,0.08)'/%3E%3Ccircle cx='42' cy='30' r='1.5' fill='rgba(255,255,255,0.12)'/%3E%3Ccircle cx='6' cy='54' r='1.5' fill='rgba(255,255,255,0.08)'/%3E%3Ccircle cx='30' cy='54' r='2.5' fill='rgba(255,255,255,0.10)'/%3E%3Ccircle cx='54' cy='54' r='2' fill='rgba(255,255,255,0.08)'/%3E%3C/svg%3E") repeat;
+  }
+
+  .register-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .register-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: white;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  }
+
+  .register-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.92);
+    font-weight: 600;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .register-cta-group {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .btn-primary {
+    background: white;
+    color: var(--coral);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,0.5);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+
+  .btn-secondary:hover { background: rgba(255,255,255,0.3); }
+
+  .register-details {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .reg-detail {
+    color: rgba(255,255,255,0.92);
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 32px 40px;
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes floatAround {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    33% { transform: translateY(-12px) rotate(5deg); }
+    66% { transform: translateY(8px) rotate(-3deg); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .section, .packages-section, .lifeskills-section, .dosdonts-section, .register-section { padding: 50px 20px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .package-card.featured { transform: none; }
+    .dosdonts-grid { grid-template-columns: 1fr; }
+    .hero { padding: 50px 20px 60px; }
+    .info-strip { flex-direction: column; }
+    .info-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-floaters">
+    <div class="floater">🌟</div>
+    <div class="floater">🎨</div>
+    <div class="floater">🏊</div>
+    <div class="floater">🎵</div>
+    <div class="floater">⚽</div>
+    <div class="floater">🍪</div>
+  </div>
+  <div class="hero-badge">Summer 2026</div>
+  <div class="hero-venue">The Aviyaan – Luxe Serenity, IIM Road, Lucknow</div>
+  <div class="hero-brand">Tiny Trails</div>
+  <div class="hero-subtitle">Kids' Summer Camp is Here!</div>
+  <div class="hero-tagline">🌈 Where Kids Learn, Shine & Discover Their True Passion!</div>
+</header>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-item">
+    <div class="info-icon" style="background:#FF6B6B22;">🎯</div>
+    <div><div style="font-size:0.7rem;color:#888;text-transform:uppercase;letter-spacing:1px;">Age Group</div>5+ Years</div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon" style="background:#4ECDC422;">📅</div>
+    <div><div style="font-size:0.7rem;color:#888;text-transform:uppercase;letter-spacing:1px;">Days</div>Mon – Fri</div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon" style="background:#FFB80022;">☀️</div>
+    <div><div style="font-size:0.7rem;color:#888;text-transform:uppercase;letter-spacing:1px;">Morning Batch</div>9:00 AM – 12:30 PM</div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon" style="background:#9B59B622;">🌙</div>
+    <div><div style="font-size:0.7rem;color:#888;text-transform:uppercase;letter-spacing:1px;">Evening Batch</div>4:00 PM – 7:00 PM</div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon" style="background:#2ECC7122;">🌐</div>
+    <div><div style="font-size:0.7rem;color:#888;text-transform:uppercase;letter-spacing:1px;">Language</div>English | Hindi | Hinglish</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section>
+  <div class="section">
+    <div class="section-label">About the Camp</div>
+    <div class="section-title">A Summer Full of <span>Discovery & Fun</span></div>
+    <p style="max-width:680px;font-size:1rem;line-height:1.75;color:#555;margin-bottom:36px;font-weight:500;">
+      Tiny Trails Kids' Summer Camp at The Aviyaan is a vibrant, fun-filled learning experience designed for children. Combining world-class academy sessions, lifestyle skills, pool & sports access, healthy snacks, and certificates — it's the summer your child will never forget!
+    </p>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-card-icon">🎓</div>
+        <div class="about-card-label">Format</div>
+        <div class="about-card-value">In-Person (Offline)</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">👧</div>
+        <div class="about-card-label">Age Group</div>
+        <div class="about-card-value">5 Years and Above</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">📍</div>
+        <div class="about-card-label">Venue</div>
+        <div class="about-card-value">The Aviyaan, IIM Road, Lucknow</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<div class="packages-section">
+  <div class="packages-inner">
+    <div class="section-label">Choose Your Plan</div>
+    <div class="section-title">Find the <span>Perfect Package</span></div>
+    <div class="packages-grid">
+
+      <!-- Explorer -->
+      <div class="package-card">
+        <div class="pkg-header">
+          <div class="pkg-days">📅 10 Days</div>
+          <div class="pkg-name">Explorer</div>
+          <div class="pkg-desc">Perfect for little beginners who are ready to explore something new!</div>
+          <div class="pkg-price">₹4,999 <span>/ child</span></div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-includes-title">What's included</div>
+          <div class="pkg-feature"><div class="pkg-dot">✓</div>1 Main Academy of Choice</div>
+          <div class="pkg-feature"><div class="pkg-dot">✓</div>1 Lifestyle Skill Session</div>
+          <div class="pkg-feature"><div class="pkg-dot">✓</div>Participation Certificate</div>
+          <div class="pkg-feature"><div class="pkg-dot">✓</div>Healthy Snack Daily</div>
+          <button class="pkg-cta" onclick="window.open('https://wa.me/919236392902?text=Hi! I am interested in the Explorer Package for Tiny Trails Summer Camp 2026.')">Enroll Now →</button>
+        </div>
+      </div>
+
+      <!-- Skill Builder -->
+      <div class="package-card featured">
+        <div class="pkg-popular">⭐ Most Popular</div>
+        <div class="pkg-header">
+          <div class="pkg-days">📅 20 Days</div>
+          <div class="pkg-name">Skill Builder</div>
+          <div class="pkg-desc">For kids who want to learn more, play better, and build confidence.</div>
+          <div class="pkg-price">₹8,999 <span>/ child</span></div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-includes-title">What's included</div>
+          <div class="pkg-feature"><div class="pkg-dot">✓</div>2 Academies of Choice</div>
+          <div class="pkg-feature"><div class="pkg-dot">✓</div>2 Lifestyle Skill Sessions</div>
+          <div class="pkg-feature"><div class="pkg-dot">✓</div>Pool & Sports Access</div>
+          <div class="pkg-feature"><div class="pkg-dot">✓</div>Certificate & Badge</div>
+          <div class="pkg-feature"><div class="pkg-dot">✓</div>Aviyaan T-Shirt</div>
+          <button class="pkg-cta" onclick="window.open('https://wa.me/919236392902?text=Hi! I am interested in the Skill Builder Package for Tiny Trails Summer Camp 2026.')">Enroll Now →</button>
+        </div>
+      </div>
+
+      <!-- Mastery -->
+      <div class="package-card">
+        <div class="pkg-header">
+          <div class="pkg-days">📅 30 Days</div>
+          <div class="pkg-name">Mastery</div>
+          <div class="pkg-desc">The complete summer transformation experience for your champion!</div>
+          <div class="pkg-price">₹12,999 <span>/ child</span></div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-includes-title">What's included</div>
+          <div class="pkg-feature"><div class="pkg-dot">✓</div>3 Academies of Choice</div>
+          <div class="pkg-feature"><div class="pkg-dot">✓</div>3 Lifestyle Skill Sessions</div>
+          <div class="pkg-feature"><div class="pkg-dot">✓</div>All Sports & Pool Access</div>
+          <div class="pkg-feature"><div class="pkg-dot">✓</div>Professional Photoshoot</div>
+          <div class="pkg-feature"><div class="pkg-dot">✓</div>Certificate & Medal</div>
+          <button class="pkg-cta" onclick="window.open('https://wa.me/919236392902?text=Hi! I am interested in the Mastery Package for Tiny Trails Summer Camp 2026.')">Enroll Now →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ACADEMIES -->
+<section>
+  <div class="section">
+    <div class="section-label">Activities</div>
+    <div class="section-title">Choose Your <span>Academy</span></div>
+    <p style="max-width:640px;font-size:0.98rem;line-height:1.7;color:#555;margin-bottom:32px;font-weight:500;">
+      From sports to arts and wellness — every child finds their spark here. Select academies according to your chosen package.
+    </p>
+    <div class="academies-grid">
+      <div class="academy-card"><div class="academy-icon">🎵</div><div class="academy-name">Music Academy</div></div>
+      <div class="academy-card"><div class="academy-icon">💃</div><div class="academy-name">Dance Academy</div></div>
+      <div class="academy-card"><div class="academy-icon">🔮</div><div class="academy-name">Vedic Science & Astrology</div></div>
+      <div class="academy-card"><div class="academy-icon">🏊</div><div class="academy-name">Swimming Academy</div></div>
+      <div class="academy-card"><div class="academy-icon">🎾</div><div class="academy-name">Tennis Academy</div></div>
+      <div class="academy-card"><div class="academy-icon">🏓</div><div class="academy-name">Pickleball Academy</div></div>
+      <div class="academy-card"><div class="academy-icon">🏏</div><div class="academy-name">Cricket Academy</div></div>
+      <div class="academy-card"><div class="academy-icon">🧘</div><div class="academy-name">Yoga & Fitness Academy</div></div>
+      <div class="academy-card"><div class="academy-icon">🎨</div><div class="academy-name">Pottery, Painting & Art</div></div>
+      <div class="academy-card"><div class="academy-icon">👩‍🍳</div><div class="academy-name">Cooking & Bakery Academy</div></div>
+      <div class="academy-card"><div class="academy-icon">🌱</div><div class="academy-name">Life Skills Academy</div></div>
+      <div class="academy-card"><div class="academy-icon">🧠</div><div class="academy-name">Psychology Session</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIFE SKILLS -->
+<div class="lifeskills-section">
+  <div class="lifeskills-inner">
+    <div class="section-label" style="color:#4ECDC4;">Life Skills Academy</div>
+    <div class="section-title" style="color:white;">Building <span style="color:#FFB800;">Tomorrow's Leaders</span> Today</div>
+    <div class="lifeskills-grid">
+      <div class="ls-item"><span class="ls-emoji">🛏️</span>Bed making & room organisation</div>
+      <div class="ls-item"><span class="ls-emoji">🍽️</span>Table manners & dining etiquette</div>
+      <div class="ls-item"><span class="ls-emoji">🪥</span>Personal hygiene & cleanliness</div>
+      <div class="ls-item"><span class="ls-emoji">⏰</span>Time management for kids</div>
+      <div class="ls-item"><span class="ls-emoji">💬</span>Basic communication skills</div>
+      <div class="ls-item"><span class="ls-emoji">🤝</span>Teamwork & responsibility</div>
+      <div class="ls-item"><span class="ls-emoji">🌟</span>Confidence-building activities</div>
+      <div class="ls-item"><span class="ls-emoji">🚨</span>Safety habits & emergency awareness</div>
+      <div class="ls-item"><span class="ls-emoji">💛</span>Sharing, caring & social behaviour</div>
+      <div class="ls-item"><span class="ls-emoji">🪞</span>Personal grooming</div>
+      <div class="ls-item"><span class="ls-emoji">🎯</span>Self-discipline & daily routine habits</div>
+      <div class="ls-item"><span class="ls-emoji">🙏</span>Respectful behaviour & good manners</div>
+    </div>
+  </div>
+</div>
+
+<!-- WEEKEND ADD-ONS -->
+<section>
+  <div class="section">
+    <div class="section-label">Extras</div>
+    <div class="section-title">Weekend <span>Add-On Activities</span></div>
+    <div class="addons-grid">
+      <div class="addon-card">
+        <div class="addon-icon">🏊</div>
+        <div class="addon-name">Family Swim Day</div>
+        <div class="addon-note">Splash together as a family</div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-icon">🍰</div>
+        <div class="addon-name">Kids Baking Workshop</div>
+        <div class="addon-note">Bake, create & taste!</div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-icon">📖</div>
+        <div class="addon-name">Storytelling Evening</div>
+        <div class="addon-note">Imagine, narrate, perform</div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-icon">🏺</div>
+        <div class="addon-name">Pottery + High Tea</div>
+        <div class="addon-note">Create & sip in style</div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-icon">🧘</div>
+        <div class="addon-name">Yoga with Parents</div>
+        <div class="addon-note">Breathe & bond together</div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-icon">🎧</div>
+        <div class="addon-name">Kids DJ Evening</div>
+        <div class="addon-note">Every Saturday · 5–7 PM<br>Funky Monkey Kids Zone</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOS & DONTS -->
+<div class="dosdonts-section">
+  <div class="dosdonts-inner">
+    <div class="section-label" style="color:#FF6B6B;">Guidelines</div>
+    <div class="section-title">Camp Do's <span>& Don'ts</span></div>
+    <p style="max-width:640px;font-size:0.97rem;line-height:1.7;color:#666;margin-bottom:36px;font-weight:500;">Simple guidelines to ensure a safe, happy & memorable summer camp experience for every child.</p>
+
+    <div class="dosdonts-grid">
+      <!-- DO's - Parents -->
+      <div class="dd-panel dd-do">
+        <div class="dd-header">✅ Do's for Parents</div>
+        <div class="dd-body">
+          <div class="dd-item"><div class="dd-mark">✓</div>Submit the registration form with accurate child, parent, medical, allergy, emergency contact, and permission details.</div>
+          <div class="dd-item"><div class="dd-mark">✓</div>Select academy and lifestyle skill preferences according to the chosen package.</div>
+          <div class="dd-item"><div class="dd-mark">✓</div>Inform the team in advance about any health concerns, allergies, or special needs.</div>
+          <div class="dd-item"><div class="dd-mark">✓</div>Ensure your child reaches the venue on time for the selected batch.</div>
+          <div class="dd-item"><div class="dd-mark">✓</div>Provide swimming/sports permission where applicable.</div>
+          <div class="dd-item"><div class="dd-mark">✓</div>Follow all Aviyaan Kids Summer Skill Academy 2026 rules and guidelines.</div>
+        </div>
+      </div>
+
+      <!-- DON'T's - Parents -->
+      <div class="dd-panel dd-dont">
+        <div class="dd-header">❌ Don'ts for Parents</div>
+        <div class="dd-body">
+          <div class="dd-item"><div class="dd-mark">✕</div>Do not submit incomplete or incorrect registration details.</div>
+          <div class="dd-item"><div class="dd-mark">✕</div>Do not send children with valuables, sharp objects, or unnecessary gadgets.</div>
+          <div class="dd-item"><div class="dd-mark">✕</div>Do not ignore medical, allergy, or emergency information while registering.</div>
+          <div class="dd-item"><div class="dd-mark">✕</div>Do not allow children to attend swimming/sports without proper permission.</div>
+          <div class="dd-item"><div class="dd-mark">✕</div>Do not miss pickup/drop timings without informing the team.</div>
+        </div>
+      </div>
+
+      <!-- DO's - Kids -->
+      <div class="dd-panel dd-do">
+        <div class="dd-header">✅ Do's for Kids</div>
+        <div class="dd-body">
+          <div class="dd-item"><div class="dd-mark">✓</div>Listen to instructors and camp coordinators at all times.</div>
+          <div class="dd-item"><div class="dd-mark">✓</div>Participate actively in academy, life skill, sports, and activity sessions.</div>
+          <div class="dd-item"><div class="dd-mark">✓</div>Maintain personal hygiene and cleanliness throughout.</div>
+          <div class="dd-item"><div class="dd-mark">✓</div>Show respectful behaviour, teamwork, sharing, and good manners.</div>
+          <div class="dd-item"><div class="dd-mark">✓</div>Carry required belongings as informed by the camp team.</div>
+          <div class="dd-item"><div class="dd-mark">✓</div>Enjoy, learn, explore, and make wonderful new friends!</div>
+        </div>
+      </div>
+
+      <!-- DON'T's - Kids -->
+      <div class="dd-panel dd-dont">
+        <div class="dd-header">❌ Don'ts for Kids</div>
+        <div class="dd-body">
+          <div class="dd-item"><div class="dd-mark">✕</div>Do not run around unsupervised or leave the activity area without permission.</div>
+          <div class="dd-item"><div class="dd-mark">✕</div>Do not push, fight, bully, or tease other children.</div>
+          <div class="dd-item"><div class="dd-mark">✕</div>Do not misuse sports, pool, academy, or activity equipment.</div>
+          <div class="dd-item"><div class="dd-mark">✕</div>Do not waste food, water, or art & craft material.</div>
+          <div class="dd-item"><div class="dd-mark">✕</div>Do not bring outside food unless permitted by parents and the camp team.</div>
+          <div class="dd-item"><div class="dd-mark">✕</div>Do not engage in unsafe behaviour during swimming, sports, cooking, or pottery sessions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="register-section">
+  <div class="register-inner">
+    <div class="register-title">Ready to Enroll?</div>
+    <div class="register-sub">
+      Spots are limited! Secure your child's place at Tiny Trails Summer Camp 2026 today.<br>
+      Call or WhatsApp us and we'll take care of the rest.
+    </div>
+    <div class="register-cta-group">
+      <a class="btn-primary" href="https://wa.me/919236392902?text=Hi! I want to enroll my child in Tiny Trails Summer Camp 2026." target="_blank">📱 WhatsApp Us</a>
+      <a class="btn-secondary" href="tel:+919236392902">📞 +91 92363 92902</a>
+      <a class="btn-secondary" href="https://www.theaviyaan.com" target="_blank">🌐 theaviyaan.com</a>
+    </div>
+    <div class="register-details">
+      <div class="reg-detail">📍 The Aviyaan, IIM Road, Lucknow</div>
+      <div class="reg-detail">📅 Monday to Friday</div>
+      <div class="reg-detail">☀️ Morning & Evening Batches</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Tiny Trails Kids' Summer Camp 2026</strong> &nbsp;|&nbsp; The Aviyaan – Luxe Serenity, IIM Road, Lucknow<br style="margin-bottom:6px">
+  <span style="margin-top:6px;display:inline-block;">Event date, total capacity, taxes, refund &amp; cancellation policy: to be confirmed. Children participate in selected activities under supervision.</span>
+</footer>
+
+</body>
+</html>
